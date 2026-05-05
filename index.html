@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Thử Tốt Nghiệp Toán 12 - Mã 08</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Cấu hình MathJax
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        .explanation { display: none; background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin-top: 1rem; border-radius: 0.25rem; }
+        .explanation.show { display: block; }
+        .math-formula { font-size: 1.1em; }
+        .correct-bg { background-color: #d1fae5; border-color: #10b981; }
+        .wrong-bg { background-color: #fee2e2; border-color: #ef4444; }
+        input[type="text"] { border: 1px solid #d1d5db; padding: 0.5rem; border-radius: 0.25rem; width: 100%; max-width: 200px; }
+        input[type="text"]:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-10">
+    <h1 class="text-3xl font-bold text-center mb-2">ĐỀ THI THỬ TỐT NGHIỆP - MÃ ĐỀ 08</h1>
+    <p class="text-center text-gray-500 mb-8 border-b pb-4">Môn: TOÁN, Lớp 12 - Thời gian: 90 phút</p>
+
+    <div id="quiz-container">
+        <!-- Phần I -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold mb-4 uppercase text-blue-700">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</h2>
+            <div id="part1-container" class="space-y-6"></div>
+        </div>
+
+        <!-- Phần II -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold mb-4 uppercase text-blue-700">Phần II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</h2>
+            <div id="part2-container" class="space-y-8"></div>
+        </div>
+
+        <!-- Phần III -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold mb-4 uppercase text-blue-700">Phần III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu 6.</h2>
+            <div id="part3-container" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- Kết quả & Nút -->
+    <div class="mt-8 border-t pt-6 text-center">
+        <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-md">
+            Kết thúc
+        </button>
+        <div id="result-box" class="hidden mt-6 p-6 bg-blue-50 border border-blue-200 rounded-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-2">Kết quả của bạn</h3>
+            <p id="score-text" class="text-3xl font-extrabold text-red-600"></p>
+            <p class="text-gray-600 mt-2">Vui lòng xem lại lời giải chi tiết ở bên dưới từng câu hỏi.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DỮ LIỆU ĐỀ THI (MÃ ĐỀ 08)
+    const part1Data = [
+        { id: 1, text: "Trong không gian với hệ toạ độ Oxyz, cho mặt cầu $(S): x^{2}+y^{2}+z^{2}-2x-8=0$. Bán kính của mặt cầu có giá trị tương ứng là", options: ["A. 9.", "B. $2\\sqrt{2}$.", "C. 3.", "D. 8."], correct: 2, exp: "Mặt cầu $(S)$ có tâm $I(1;0;0)$ và bán kính $R = \\sqrt{1^2+0^2+0^2-(-8)} = \\sqrt{9} = 3$." },
+        { id: 2, text: "Cho hàm số $y=f(x)$ có bảng biến thiên<br><div class='text-center my-3'><img src='2I.png' alt='Hình câu 2' class='inline-block max-h-48 border rounded' onerror=\"this.style.display='none'\"></div>Hỏi hàm số đó là hàm nào?", options: ["A. $y=\\frac{-x-2}{2x-1}$", "B. $y=\\frac{x-2}{2x-1}$", "C. $y=\\frac{-x+2}{2x-1}$.", "D. $y=\\frac{x+2}{2x-1}$"], correct: 1, exp: "Dựa vào bảng biến thiên, đồ thị có tiệm cận đứng $x = \\frac{1}{2}$ và tiệm cận ngang $y = \\frac{1}{2}$. Hàm số đồng biến trên các khoảng xác định ($y' > 0$). Chỉ có hàm số $y=\\frac{x-2}{2x-1}$ có TCN $y=\\frac{1}{2}$ và $y' = \\frac{1(-1)-2(-2)}{(2x-1)^2} = \\frac{3}{(2x-1)^2} > 0$." },
+        { id: 3, text: "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ. Tìm mệnh đề đúng?<br><div class='text-center my-3'><img src='3I.png' alt='Hình câu 3' class='inline-block max-h-48 border rounded' onerror=\"this.style.display='none'\"></div>", options: ["A. Hàm số $y=f(x)$ đồng biến trên khoảng $(-1;1)$.", "B. Hàm số $y=f(x)$ đồng biến trên khoảng $(-2;2)$.", "C. Hàm số $y=f(x)$ nghịch biến trên khoảng $(0;1)$.", "D. Hàm số $y=f(x)$ nghịch biến trên khoảng $(-1;+\\infty)$."], correct: 0, exp: "Từ bảng biến thiên, ta thấy dấu của $y'$ dương trên khoảng $(-1; 1)$ (ngoại trừ điểm gián đoạn nếu có, tuy nhiên xét tổng thể trên BBT đề cho, đạo hàm mang dấu +). Do đó hàm số đồng biến trên $(-1; 1)$." },
+        { id: 4, text: "Phương trình $\\cos x=-\\frac{1}{2}$ có các nghiệm là", options: ["A. $x=\\pm\\frac{\\pi}{6}+k\\pi, k\\in\\mathbb{Z}$.", "B. $x=\\pm\\frac{\\pi}{6}+k2\\pi, k\\in\\mathbb{Z}$.", "C. $x=\\pm\\frac{\\pi}{3}+k2\\pi, k\\in\\mathbb{Z}$.", "D. $x=\\pm\\frac{2\\pi}{3}+k2\\pi, k\\in\\mathbb{Z}$."], correct: 3, exp: "Ta có $\\cos x = -\\frac{1}{2} = \\cos\\left(\\frac{2\\pi}{3}\\right) \\Leftrightarrow x = \\pm\\frac{2\\pi}{3} + k2\\pi\\ (k\\in\\mathbb{Z})$." },
+        { id: 5, text: "Cho hình chóp S.ABC có đáy ABC là tam giác đều, SA vuông góc với mặt phẳng đáy và M là trung điểm BC. Góc giữa đường thẳng SM và (ABC) là", options: ["A. $\\widehat{SBA}$.", "B. $\\widehat{SMB}$.", "C. $\\widehat{SMA}$.", "D. $\\widehat{SMC}$."], correct: 2, exp: "Do $SA \\perp (ABC)$ nên hình chiếu vuông góc của SM lên mặt phẳng (ABC) là AM. Vậy góc giữa SM và (ABC) là góc $\\widehat{SMA}$." },
+        { id: 6, text: "Rút gọn biểu thức $Q=b^{\\frac{5}{3}}:\\sqrt[3]{b}$ với $b>0$.", options: ["A. $Q=b^{\\frac{4}{3}}$.", "B. $Q=b^{2}$.", "C. $Q=b^{\\frac{5}{9}}$.", "D. $Q=b^{-\\frac{4}{3}}$."], correct: 0, exp: "Ta có $Q = b^{\\frac{5}{3}} : b^{\\frac{1}{3}} = b^{\\frac{5}{3} - \\frac{1}{3}} = b^{\\frac{4}{3}}$." },
+        { id: 7, text: "Phương trình $2^{x-1}=4$ có nghiệm là:", options: ["A. $x=-1$.", "B. $x=2$.", "C. $x=1$.", "D. $x=3$."], correct: 3, exp: "Ta có $2^{x-1} = 4 = 2^2 \\Leftrightarrow x-1=2 \\Leftrightarrow x=3$." },
+        { id: 8, text: "Cho hàm số $f(x)=2^{x}+x+1$. Tìm $\\int f(x)dx$.", options: ["A. $\\int f(x)dx=2^{x}+x^{2}+x+C$.", "B. $\\int f(x)dx=\\frac{1}{x+1}2^{x}+\\frac{1}{2}x^{2}+x+C$.", "C. $\\int f(x)dx=2^{x}+\\frac{1}{2}x^{2}+x+C$.", "D. $\\int f(x)dx=\\frac{1}{\\ln 2}2^{x}+\\frac{1}{2}x^{2}+x+C$."], correct: 3, exp: "Nguyên hàm cơ bản $\\int 2^x dx = \\frac{2^x}{\\ln 2}$. Do đó $\\int(2^x+x+1)dx = \\frac{2^x}{\\ln 2} + \\frac{x^2}{2} + x + C$." },
+        { id: 9, text: "Trong không gian Oxyz, đường thẳng $\\Delta: \\frac{x-1}{2}=\\frac{y-2}{-3}=\\frac{z+3}{1}$ nhận vec-tơ nào dưới đây làm một vec-tơ chỉ phương?", options: ["A. $\\vec{u}=(2;3;1)$.", "B. $\\vec{n}=(-2;3;-1)$.", "C. $\\vec{a}=(-1;2;3)$.", "D. $\\vec{p}=(1;2;-3)$."], correct: 1, exp: "Vectơ chỉ phương của $\\Delta$ là $\\vec{v} = (2; -3; 1)$. Ta thấy $\\vec{n} = (-2; 3; -1) = -1\\cdot(2; -3; 1)$ cùng phương với $\\vec{v}$, nên cũng là một VTCP." },
+        { id: 10, text: "Cho hàm số $y=f(x)$ liên tục trên đoạn $[-2;4]$ và có đồ thị như hình bên. Giá trị nhỏ nhất của hàm số $y=f(x)$ trên $[-2;4]$ bằng.<br><div class='text-center my-3'><img src='10I.png' alt='Hình câu 10' class='inline-block max-h-48 border rounded' onerror=\"this.style.display='none'\"></div>", options: ["A. -2.", "B. -3.", "C. 2.", "D. 1."], correct: 1, exp: "Dựa vào đồ thị, trên đoạn $[-2; 4]$, điểm thấp nhất có tung độ $y = -3$ (đạt được tại $x = -2$). Vậy giá trị nhỏ nhất bằng -3." },
+        { id: 11, text: "Trong các dãy số sau, dãy nào là cấp số cộng?", options: ["A. 1; 2; 4; 7; 11; ....", "B. $\\frac{1}{3}; \\frac{2}{3}; 1; \\frac{4}{3}; \\frac{5}{3}; ....$", "C. 1; 2; 4; 8; 16; ....", "D. -5; -3; -1; 3; 5; ...."], correct: 1, exp: "Cấp số cộng là dãy có hiệu hai số liên tiếp không đổi. Dãy $\\frac{1}{3}; \\frac{2}{3}; \\frac{3}{3}; \\frac{4}{3}; \\frac{5}{3}$ là CSC có công sai $d=\\frac{1}{3}$." },
+        { id: 12, text: "Tìm họ nguyên hàm của hàm số $f(x)=e^{3x}$.", options: ["A. $\\int f(x)dx=\\frac{e^{3x+1}}{3x+1}+C$.", "B. $\\int f(x)dx=\\frac{e^{3x}}{3}+C$.", "C. $\\int f(x)dx=3e^{3x}+C$.", "D. $\\int f(x)dx=e^{3x}+C$."], correct: 1, exp: "Áp dụng công thức $\\int e^{ax+b}dx = \\frac{1}{a}e^{ax+b}+C$. Ta được $\\int e^{3x}dx = \\frac{e^{3x}}{3}+C$." }
+    ];
+
+    const part2Data = [
+        {
+            id: 1, text: "Một ô tô đang chạy với vận tốc $12m/s$ thì người lái ô tô đạp phanh, từ thời điểm đó, ôtô chuyển động chậm dần đều với vận tốc $v(t)=-4t+12 (m/s)$ trong đó t là thời gian tính bằng giây. Xét tính đúng sai của các khẳng định sau?",
+            sub: [
+                { id: 'a', text: "a) Từ lúc đạp phanh đến khi dừng hẳn, ô tô di chuyển trong khoảng thời gian 3 giây.", ans: true, exp: "Khi ô tô dừng hẳn thì $v(t) = 0 \\Leftrightarrow -4t+12=0 \\Leftrightarrow t=3$ (giây). (Mệnh đề ĐÚNG)" },
+                { id: 'b', text: "b) Từ lúc đạp phanh đến khi dừng hẳn, ô tô di chuyển được quãng đường 16 mét", ans: false, exp: "Quãng đường $S = \\int_0^3 (-4t+12)dt = (-2t^2+12t)\\big|_0^3 = -18 + 36 = 18$ (mét). (Mệnh đề SAI)" },
+                { id: 'c', text: "c) $\\int [v(t)+3t]dt=-\\frac{t^{2}}{2}+12t+C$", ans: true, exp: "$\\int (-4t+12+3t)dt = \\int (-t+12)dt = -\\frac{t^2}{2} + 12t + C$. (Mệnh đề ĐÚNG)" },
+                { id: 'd', text: "d) $\\int v(t)dt=-2t^{2}+12t+C$", ans: true, exp: "$\\int (-4t+12)dt = -2t^2 + 12t + C$. (Mệnh đề ĐÚNG)" }
+            ]
+        },
+        {
+            id: 2, text: "Cho hàm số $y=\\frac{x^{2}-2x+2}{x+2}$ có đồ thị là (C). Xét tính đúng sai của các khẳng định sau:",
+            sub: [
+                { id: 'a', text: "a) Đường tiệm cận xiên của đồ thị hàm số (C) đi qua điểm $M(0;-4)$.", ans: true, exp: "Hàm số viết lại $y = x - 4 + \\frac{10}{x+2}$. Tiệm cận xiên là $y=x-4$. Thay $x=0$ thì $y=-4$. Đi qua M(0;-4). (Mệnh đề ĐÚNG)" },
+                { id: 'b', text: "b) Khoảng cách từ O đến tiệm cận xiên bằng $4\\sqrt{2}$.", ans: false, exp: "TCX: $x-y-4=0$. Khoảng cách $d(O, TCX) = \\frac{|-4|}{\\sqrt{1^2+(-1)^2}} = \\frac{4}{\\sqrt{2}} = 2\\sqrt{2}$. (Mệnh đề SAI)" },
+                { id: 'c', text: "c) Đồ thị hàm số (C) có hai đường tiệm cận.", ans: true, exp: "Đồ thị có 1 tiệm cận đứng $x=-2$ và 1 tiệm cận xiên $y=x-4$. Tổng là 2. (Mệnh đề ĐÚNG)" },
+                { id: 'd', text: "d) Giao điểm của hai tiệm cận là $I(-2;-6)$.", ans: true, exp: "Giải hệ $x=-2$ và $y=x-4$ ta được điểm giao $I(-2; -6)$. (Mệnh đề ĐÚNG)" }
+            ]
+        },
+        {
+            id: 3, text: "Một công ty xây dựng đấu thầy 2 dự án. Khả năng thắng thầu của dự án 1 là 0,5 và dự án 2 là 0,6. Khả năng thắng thầu của cả 2 dự án là 0,3. Gọi A, B lần lượt là biến cố thắng thầu dự án 1 và dự án 2.",
+            sub: [
+                { id: 'a', text: "a) A và B là hai biến cố độc lập.", ans: true, exp: "Ta có $P(A) \\cdot P(B) = 0,5 \\cdot 0,6 = 0,3 = P(AB)$. Vậy A và B là hai biến cố độc lập. (Mệnh đề ĐÚNG)" },
+                { id: 'b', text: "b) Biết công ty không thắng thầu dự án 1, xác suất công ty thắng thầu dự án 2 là 0,8.", ans: false, exp: "Vì A và B độc lập nên $\\overline{A}$ và B độc lập. Xác suất cần tính $P(B | \\overline{A}) = P(B) = 0,6 \\neq 0,8$. (Mệnh đề SAI)" },
+                { id: 'c', text: "c) Biết công ty thắng thầu dự án 1, xác suất công ty thắng thầu dự án 2 là 0,3.", ans: false, exp: "Vì độc lập, $P(B | A) = P(B) = 0,6 \\neq 0,3$. (Mệnh đề SAI)" },
+                { id: 'd', text: "d) Xác suất công ty thắng thầu đúng 1 dự án là 0,5.", ans: true, exp: "Xác suất là $P(A\\overline{B}) + P(\\overline{A}B) = P(A)-P(AB) + P(B)-P(AB) = 0,5 - 0,3 + 0,6 - 0,3 = 0,5$. (Mệnh đề ĐÚNG)" }
+            ]
+        },
+        {
+            id: 4, text: "Mặt phẳng $\\alpha$ là mặt phẳng đi qua điểm $A(1;2;-3)$ và vuông góc với hai mặt phẳng: $(P): x+y+z+2=0, (Q): 2x-y+z-4=0$. Các khẳng định sau đúng hay sai?",
+            sub: [
+                { id: 'a', text: "a) Mặt phẳng $\\alpha$ song song với mặt phẳng $\\beta: 4x+2y-6z-3=0$", ans: true, exp: "$\\vec{n}_{\\alpha} = [\\vec{n}_P, \\vec{n}_Q] = [(1;1;1), (2;-1;1)] = (2; 1; -3)$. $\\vec{n}_{\\beta} = (4; 2; -6)$ cùng phương với $\\vec{n}_{\\alpha}$. Mặt khác $\\alpha$ không chứa $\\beta$. (Mệnh đề ĐÚNG)" },
+                { id: 'b', text: "b) Mặt phẳng $\\alpha$ có phương trình là: $2x+y-3z-13=0$", ans: true, exp: "PT mp $\\alpha$: $2(x-1)+1(y-2)-3(z+3)=0 \\Leftrightarrow 2x+y-3z-13=0$. (Mệnh đề ĐÚNG)" },
+                { id: 'c', text: "c) Mặt phẳng $\\alpha$ đi qua điểm $B(2;0;0)$", ans: false, exp: "Thay tọa độ B vào phương trình: $2(2)+0-3(0)-13 = -9 \\neq 0$. (Mệnh đề SAI)" },
+                { id: 'd', text: "d) Mặt phẳng $\\alpha$ có một vectơ pháp tuyến là: $\\vec{n}=(-2;1;3)$", ans: false, exp: "$\\vec{n}=(-2; 1; 3)$ không cùng phương với $(2; 1; -3)$. (Mệnh đề SAI)" }
+            ]
+        }
+    ];
+
+    const part3Data = [
+        { id: 1, text: "Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh a, cạnh bên SA vuông góc với đáy. Khi đó góc giữa hai mặt phẳng (SAB) và (SAC) là... (nhập số đo độ)<br><div class='text-center my-3'><img src='1III.png' alt='Hình câu 1 phần III' class='inline-block max-h-64 border rounded' onerror=\"this.style.display='none'\"></div>", ans: "60", exp: "Giao tuyến của (SAB) và (SAC) là SA. Vì $SA \\perp (ABC)$ nên $AB \\perp SA$ và $AC \\perp SA$. Vậy góc giữa hai mặt phẳng (SAB) và (SAC) là góc giữa AB và AC, tức là $\\widehat{BAC}$. Vì $\\Delta ABC$ đều nên góc này bằng $60^\\circ$." },
+        { id: 2, text: "Có 2 xạ thủ loại I và 8 xạ thủ loại II, xác suất bắn trúng đích của các loại xạ thủ loại I là 0,9 và loại II là 0,7. Chọn ngẫu nhiên ra một xạ thủ và xạ thủ đó bắn một viên đạn. Tìm xác suất để viên đạn đó trúng đích.", ans: "0.74", exp: "Xác suất chọn xạ thủ loại I là $2/10 = 0.2$; loại II là $8/10 = 0.8$. Theo công thức xác suất toàn phần, xác suất trúng đích: $P = 0.2 \\times 0.9 + 0.8 \\times 0.7 = 0.18 + 0.56 = 0.74$." },
+        { id: 3, text: "Trong không gian Oxyz, cho điểm $A(3;-2;4)$ và $B(1;0;-2)$. Biết tọa độ điểm $M(a;b;c)$ trên mặt phẳng (Oxy) thỏa $P=|\\vec{MA}+\\vec{MB}|$ đạt giá trị nhỏ nhất. Tính $a+b+c$.", ans: "1", exp: "Gọi I là trung điểm của AB $\\Rightarrow I(2; -1; 1)$. Ta có $|\\vec{MA}+\\vec{MB}| = |2\\vec{MI}| = 2MI$. Để $MI$ nhỏ nhất và $M \\in (Oxy)$ thì M là hình chiếu của I lên (Oxy). Vậy $M(2; -1; 0) \\Rightarrow a=2, b=-1, c=0$. Do đó $a+b+c = 1$." },
+        { id: 4, text: "Khi cắt một vật thể hình chiếc nêm bởi mặt phẳng vuông góc với trục Ox tại điểm có hoành độ x $(-2\\le x\\le 2)$, mặt cắt là tam giác vuông có một góc $45^{\\circ}$ và độ dài một cạnh góc vuông là $\\sqrt{14-3x^{2}}$. Tính thể tích vật thể hình chiếc nêm trên.<br><div class='text-center my-3'><img src='4III.png' alt='Hình câu 4 phần III' class='inline-block max-h-64 border rounded' onerror=\"this.style.display='none'\"></div>", ans: "20", exp: "Mặt cắt là tam giác vuông có 1 góc $45^\\circ$ nên là tam giác vuông cân. Diện tích mặt cắt: $S(x) = \\frac{1}{2}(\\sqrt{14-3x^2})^2 = \\frac{1}{2}(14-3x^2)$. Thể tích $V = \\int_{-2}^2 S(x)dx = \\frac{1}{2} \\int_{-2}^2 (14-3x^2)dx = \\frac{1}{2}(14x - x^3)\\big|_{-2}^2 = \\frac{1}{2}(20 - (-20)) = 20$." },
+        { id: 5, text: "Trong không gian hệ trục tọa độ Oxyz một trạm phát sóng điện thoại của nhà mạng Vinaphone được đặt ở vị trí $I(1;-2;-3)$ và được thiết kế bán kính phủ sóng là 5000m. Sử dụng phương trình mặt cầu để mô tả ranh giới bên ngoài vùng phủ sóng trong không gian (Chỉ cần ghi vế phải phương trình mặt cầu $x^2+y^2+z^2=...$ với đơn vị toạ độ là m).", ans: "25000000", exp: "Phương trình mặt cầu có dạng $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$. Với $R = 5000\\text{m}$, vế phải của phương trình là $R^2 = 5000^2 = 25000000$." },
+        { id: 6, text: "Một công ty sản xuất máy tính đã xác định được rằng, tính trung bình một nhân viên có thể lắp ráp được bộ phận mỗi ngày sau 2 ngày đào tạo. Xem $y=N(x)$ là một hàm số xác định trên $[0;+\\infty)$ có $N(x)=\\frac{50x}{x+4} \\ (x\\ge 0)$, khi số ngày đào tạo tăng lên, hãy tính số bộ phận một nhân viên lắp ráp tối đa không vượt quá bao nhiêu?", ans: "50", exp: "Số bộ phận tối đa đạt được khi số ngày đào tạo $x \\to +\\infty$. Giới hạn $\\lim_{x \\to +\\infty} N(x) = \\lim_{x \\to +\\infty} \\frac{50x}{x+4} = 50$. Vậy lắp ráp tối đa 50 bộ phận." }
+    ];
+
+    // RENDER UI
+    function renderApp() {
+        const p1Container = document.getElementById('part1-container');
+        part1Data.forEach((q, index) => {
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <label class="block p-3 border rounded-lg hover:bg-gray-50 cursor-pointer transition mb-2" id="label-p1-${q.id}-${optIdx}">
+                        <input type="radio" name="p1q${q.id}" value="${optIdx}" class="mr-2 h-4 w-4 text-blue-600 focus:ring-blue-500">
+                        ${opt}
+                    </label>
+                `;
+            });
+            p1Container.innerHTML += `
+                <div class="mb-6 pb-6 border-b border-gray-200">
+                    <p class="font-bold mb-3 text-lg">Câu ${index + 1}: <span class="font-normal text-base">${q.text}</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                    <div id="exp-p1-${q.id}" class="explanation shadow-inner">
+                        <span class="font-bold text-green-700">Giải thích:</span> ${q.exp}
+                    </div>
+                </div>
+            `;
+        });
+
+        const p2Container = document.getElementById('part2-container');
+        part2Data.forEach((q, index) => {
+            let subHtml = '';
+            q.sub.forEach((subQ) => {
+                subHtml += `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-3 border rounded-lg mb-2" id="label-p2-${q.id}-${subQ.id}">
+                        <p class="mb-2 sm:mb-0 sm:w-3/4">${subQ.text}</p>
+                        <div class="flex space-x-4 sm:w-1/4 sm:justify-end">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="p2q${q.id}-${subQ.id}" value="true" class="mr-1 h-4 w-4 text-blue-600 focus:ring-blue-500"> Đúng
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="p2q${q.id}-${subQ.id}" value="false" class="mr-1 h-4 w-4 text-red-600 focus:ring-red-500"> Sai
+                            </label>
+                        </div>
+                    </div>
+                    <div id="exp-p2-${q.id}-${subQ.id}" class="explanation shadow-inner text-sm mb-4 ml-4">
+                        <span class="font-bold text-green-700">Giải thích (${subQ.id}):</span> ${subQ.exp}
+                    </div>
+                `;
+            });
+
+            p2Container.innerHTML += `
+                <div class="mb-8 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                    <p class="font-bold mb-4 text-lg">Câu ${index + 1}: <span class="font-normal text-base">${q.text}</span></p>
+                    ${subHtml}
+                </div>
+            `;
+        });
+
+        const p3Container = document.getElementById('part3-container');
+        part3Data.forEach((q, index) => {
+            p3Container.innerHTML += `
+                <div class="mb-6 pb-6 border-b border-gray-200">
+                    <p class="font-bold mb-3 text-lg">Câu ${index + 1}: <span class="font-normal text-base">${q.text}</span></p>
+                    <div class="flex items-center mt-2">
+                        <span class="mr-3 font-semibold">Trả lời:</span>
+                        <input type="text" id="p3q${q.id}" placeholder="Nhập đáp án..." class="focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div id="exp-p3-${q.id}" class="explanation shadow-inner mt-4">
+                        <span class="font-bold text-green-700">Đáp án: ${q.ans}</span> <br>
+                        <span class="font-bold text-gray-700">Giải thích:</span> ${q.exp}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Tự động gọi lại MathJax để render công thức sau khi UI đã được nạp xong
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise().then(() => {
+                console.log('MathJax đã render xong công thức toán học');
+            });
+        }
+    }
+
+    // SCORING LOGIC
+    document.getElementById('submit-btn').addEventListener('click', function() {
+        if(confirm("Bạn có chắc chắn muốn nộp bài và xem điểm không?")) {
+            this.disabled = true;
+            this.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            let totalScore = 0;
+
+            // Chấm Phần 1 (0.25đ / câu)
+            part1Data.forEach((q) => {
+                const selected = document.querySelector(`input[name="p1q${q.id}"]:checked`);
+                // Hiển thị lời giải
+                document.getElementById(`exp-p1-${q.id}`).classList.add('show');
+                
+                // Highlight đáp án đúng
+                document.getElementById(`label-p1-${q.id}-${q.correct}`).classList.add('correct-bg');
+
+                if (selected) {
+                    const val = parseInt(selected.value);
+                    if (val === q.correct) {
+                        totalScore += 0.25;
+                    } else {
+                        // Highlight đáp án sai người dùng đã chọn
+                        document.getElementById(`label-p1-${q.id}-${val}`).classList.add('wrong-bg');
+                    }
+                }
+            });
+
+            // Chấm Phần 2 (1đ/câu: sai 0->1đ, sai 1->0.5đ, sai 2->0.25đ, sai 3->0.1đ, sai 4->0)
+            part2Data.forEach((q) => {
+                let wrongSubCount = 0;
+                
+                q.sub.forEach((subQ) => {
+                    const selected = document.querySelector(`input[name="p2q${q.id}-${subQ.id}"]:checked`);
+                    document.getElementById(`exp-p2-${q.id}-${subQ.id}`).classList.add('show');
+                    
+                    const labelDiv = document.getElementById(`label-p2-${q.id}-${subQ.id}`);
+
+                    if (selected) {
+                        const val = selected.value === 'true';
+                        if (val !== subQ.ans) {
+                            wrongSubCount++;
+                            labelDiv.classList.add('wrong-bg');
+                        } else {
+                            labelDiv.classList.add('correct-bg');
+                        }
+                    } else {
+                        wrongSubCount++; // Không chọn tính là sai
+                        labelDiv.classList.add('bg-gray-200');
+                    }
+                });
+
+                if (wrongSubCount === 0) totalScore += 1.0;
+                else if (wrongSubCount === 1) totalScore += 0.5;
+                else if (wrongSubCount === 2) totalScore += 0.25;
+                else if (wrongSubCount === 3) totalScore += 0.1;
+                // wrong == 4 -> 0
+            });
+
+            // Chấm Phần 3 (0.5đ / câu)
+            part3Data.forEach((q) => {
+                const inputEle = document.getElementById(`p3q${q.id}`);
+                let userAns = inputEle.value.trim().replace(',', '.'); // Chuẩn hóa dấu phẩy thành chấm
+                
+                document.getElementById(`exp-p3-${q.id}`).classList.add('show');
+                
+                inputEle.disabled = true;
+                
+                if (userAns === q.ans) {
+                    totalScore += 0.5;
+                    inputEle.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                } else {
+                    inputEle.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                }
+            });
+
+            // Hiển thị kết quả
+            const resBox = document.getElementById('result-box');
+            const scoreText = document.getElementById('score-text');
+            resBox.classList.remove('hidden');
+            scoreText.innerHTML = `Tổng điểm: ${totalScore.toFixed(2)} / 10.00`;
+            
+            // Scroll xuống kết quả
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Re-render toán học trong phần giải thích bằng MathJax
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().then(() => {
+                    console.log('MathJax rendered explanations');
+                });
+            }
+        }
+    });
+
+    // Khởi chạy App
+    window.onload = () => {
+        renderApp();
+    };
+
+</script>
+</body>
+</html>
